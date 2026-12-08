@@ -7,6 +7,10 @@ name: Supabase activo
 # devuelven 0 filas, así que no se lee ni se escribe ningún dato. Si Supabase no responde (por
 # ejemplo, porque el proyecto ya está pausado), falla y GitHub avisa por email.
 # Usa las variables del repositorio SUPABASE_URL y SUPABASE_ANON_KEY; sin ellas se omite.
+#
+# Además, GitHub desactiva los workflows programados de los repositorios públicos tras 60 días sin
+# commits (en diciembre de 2026 avisó de que iba a desactivar este). Cada ejecución los vuelve a
+# activar por la API, lo mismo que el botón de la pestaña Actions, para que no caduquen.
 
 on:
   schedule:
@@ -47,4 +51,20 @@ jobs:
               -H "apikey: $key" "${auth[@]}" \
               "$url/rest/v1/$table?select=user_id&limit=1"
             echo "✅ $table"
+          done
+
+  workflows:
+    name: Mantener activos los workflows programados
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Volver a activarlos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for workflow in keepalive.yml smoke.yml; do
+            gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/enable"
+            echo "✅ $workflow"
           done

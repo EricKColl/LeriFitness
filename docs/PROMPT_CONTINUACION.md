@@ -246,7 +246,10 @@ como referencia del diseño. Estado real ahora (ver `docs/ROADMAP.md`, que es la
   mano) consulta `sync_rows`, `entitlements` y `assistant_usage` con la clave pública (RLS
   devuelve 0 filas; no lee ni escribe datos). Falla si Supabase no responde, y GitHub avisa.
 - El repositorio es público: GitHub desactiva los workflows programados tras 60 días sin
-  commits. Si llega ese aviso, reactivarlos en _Actions_ o hacer un commit.
+  commits. En diciembre de 2026 avisó de que iba a desactivar «Supabase activo»: desde entonces
+  el propio workflow (trabajo `workflows`, permiso `actions: write`) vuelve a activar por la API
+  `keepalive.yml` y `smoke.yml` en cada ejecución. Si se añade otro workflow con `schedule`,
+  añadirlo a esa lista. Si aun así llega el aviso, reactivarlos en _Actions_ o hacer un commit.
 
 ## ESTADO ACTUAL DEL PROYECTO (26/09/2026, inicio de la Fase 1)
 
