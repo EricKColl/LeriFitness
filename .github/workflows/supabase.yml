@@ -70,7 +70,9 @@ jobs:
       - uses: supabase/setup-cli@v3
         if: steps.secrets.outputs.ready == 'true'
         with:
-          version: latest
+          # Versión fija: la 3.x (diciembre de 2026) cambió las opciones de `db push` y
+          # `--project-ref` y rompió el despliegue. Actualizar solo comprobando estos comandos.
+          version: 2.122.1
       - name: Vincular el proyecto
         if: steps.secrets.outputs.ready == 'true'
         run: supabase link --project-ref "$SUPABASE_PROJECT_REF" --password "$SUPABASE_DB_PASSWORD"
