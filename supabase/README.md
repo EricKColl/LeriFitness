@@ -45,8 +45,10 @@ actualizar `main`.
   pausa, se reactiva desde el panel en los 90 días siguientes; mientras tanto la app sigue
   funcionando en local y sincroniza al volver.
 - GitHub desactiva los workflows programados de los repositorios públicos tras 60 días sin
-  actividad en el repositorio (sin commits), y suele avisar por email antes. Si pasa, vuelve a
-  activar _Supabase activo_ y _Comprobación_ en la pestaña _Actions_ (o haz cualquier commit).
+  actividad en el repositorio (sin commits), y suele avisar por email antes. Para evitarlo,
+  _Supabase activo_ vuelve a activar por la API, en cada ejecución, a sí mismo y a
+  _Comprobación_. Si aun así se desactivan, vuelve a activarlos en la pestaña _Actions_ (o haz
+  cualquier commit).
 - El envío de correos integrado de Supabase solo llega a los miembros del proyecto y con un
   límite bajo por hora: sirve para uso personal. Para abrir las cuentas a más personas hay que
   configurar un SMTP propio (_Authentication › Emails › SMTP_); una opción gratuita es Brevo
